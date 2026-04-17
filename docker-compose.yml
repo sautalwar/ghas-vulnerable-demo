@@ -1,0 +1,37 @@
+version: '3.8'
+services:
+  api:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://admin:SuperSecret123!@mongo:27017/customerhub
+      - REDIS_URL=redis://default:r3d1s_p@ssw0rd@redis:6379
+      - JWT_SECRET=my-super-secret-jwt-key-do-not-share-2024
+      - AWS_ACCESS_KEY=DEMO_AKIA_FAKE_ACCESS_KEY_1234567890
+      - AWS_SECRET_KEY=DEMO_wJalrXUt_FAKE_SECRET_KEY_1234567890abcdef
+      - password=SuperSecret123!
+      - api_key=demo-api-key-1234567890abcdef
+    depends_on:
+      - mongo
+      - redis
+
+  mongo:
+    image: mongo:4.4
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: SuperSecret123!
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+  redis:
+    image: redis:6-alpine
+    command: redis-server --requirepass r3d1s_p@ssw0rd
+    ports:
+      - '6379:6379'
+
+volumes:
+  mongo-data:

@@ -1,0 +1,36 @@
+# Deployment configuration
+# INTENTIONALLY VULNERABLE — Demo only
+
+server:
+  host: 0.0.0.0
+  port: 3000
+
+database:
+  primary: mongodb://admin:SuperSecret123!@prod-db.customerhub.io:27017/customerhub
+  replica: mongodb://reader:ReadOnly456@prod-db-replica.customerhub.io:27017/customerhub
+
+cache:
+  url: redis://default:r3d1s_p@ssw0rd@prod-cache.customerhub.io:6379
+
+# SECURITY ISSUE: Private key committed
+ssl:
+  key: |
+    -----BEGIN RSA PRIVATE KEY-----
+    MIIEowIBAAKCAQEA2a2rwplBQLGBkHNW5DEMOKEY1234567890
+    ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
+    0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnop
+    ExampleKeyDataForDemoPurposesOnlyNotARealKey12345678
+    -----END RSA PRIVATE KEY-----
+  cert: /etc/ssl/customerhub.crt
+
+monitoring:
+  datadog_key: 'demo-datadog-key-abcdef1234567890'
+  sentry_dsn: 'https://examplePublicKey@o0.ingest.sentry.io/0'
+
+# SECURITY ISSUE: Hardcoded password
+admin:
+  password: SuperSecretAdmin2024!
+  api_key: demo-monitoring-api-key-12345
+
+notifications:
+  slack_webhook: 'https://hooks.slack.com/services/TDEMO000/BDEMO000/DEMO_WEBHOOK_TOKEN_12345'
